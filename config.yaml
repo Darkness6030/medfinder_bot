@@ -1,0 +1,17 @@
+src:
+  bot:
+    token: !env "BOT_TOKEN:"
+rewire:
+  log:
+    sinks:
+      - level: "TRACE"
+rewire_sqlmodel:
+  url: !env "DATABASE_URL:"
+  expire_on_commit: false
+  pool_size: 10
+  max_overflow: 100
+  alembic:
+    generate: true
+    schema_migrations: true
+    env:
+      render_as_batch: true
